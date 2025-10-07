@@ -1,0 +1,20 @@
+[
+    {
+        "id": 1,
+        "owner_username": "Tony_Smoove",
+        "path": "/var/www/html/djhub/cartwall/uploads/c5c1cb26d73c546e.mp3",
+        "original_name": "Anton Murrels.mp3",
+        "mime": "audio/mpeg",
+        "size_bytes": 152554,
+        "created_utc": "2025-10-07T08:43:11Z"
+    },
+    {
+        "id": 2,
+        "owner_username": "Tony_Smoove",
+        "path": "/var/www/html/djhub/cartwall/uploads/f111df600180a3f5.mp3",
+        "original_name": "Your in tune to VDubRadio WW Internet radio for the VDub community 2 (FX).mp3",
+        "mime": "audio/mpeg",
+        "size_bytes": 367829,
+        "created_utc": "2025-10-07T08:43:36Z"
+    }
+]

@@ -1,0 +1,50 @@
+[
+    {
+        "id": 1,
+        "name": "General 1",
+        "type": "core",
+        "owner_username": null,
+        "sort_index": 0,
+        "created_utc": "2025-10-07T08:43:05Z"
+    },
+    {
+        "id": 2,
+        "name": "General 2",
+        "type": "core",
+        "owner_username": null,
+        "sort_index": 1,
+        "created_utc": "2025-10-07T08:43:05Z"
+    },
+    {
+        "id": 3,
+        "name": "ToH",
+        "type": "core",
+        "owner_username": null,
+        "sort_index": 2,
+        "created_utc": "2025-10-07T08:43:05Z"
+    },
+    {
+        "id": 4,
+        "name": "Adverts",
+        "type": "core",
+        "owner_username": null,
+        "sort_index": 3,
+        "created_utc": "2025-10-07T08:43:05Z"
+    },
+    {
+        "id": 5,
+        "name": "FX",
+        "type": "core",
+        "owner_username": null,
+        "sort_index": 4,
+        "created_utc": "2025-10-07T08:43:05Z"
+    },
+    {
+        "id": 6,
+        "name": "DJ Tony_Smoove",
+        "type": "user",
+        "owner_username": "Tony_Smoove",
+        "sort_index": 999,
+        "created_utc": "2025-10-07T08:43:05Z"
+    }
+]

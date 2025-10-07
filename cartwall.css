@@ -1,0 +1,298 @@
+/* cartwall.css — v4.6 */
+:root{--bg:#0b0b0b;--fg:#f0f0f0;--muted:#9a9a9a;--accent:#18a0fb;--pad-bg:#1a1a1a;--pad-border:#2d2d2d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,Segoe UI,Roboto,Arial}
+a{color:var(--fg)} .hidden{display:none}
+.badge{background:#0c3e2b;color:#b7ffd3;border:1px solid #1d6448;border-radius:6px;padding:6px 10px;margin-right:8px;font-size:12px}
+
+.cw-header{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #222;background:#0e0e0e;position:sticky;top:0;z-index:10}
+.cw-header h1{margin:0;font-size:18px}.cw-header .subtitle{color:var(--muted);font-size:12px}
+.banks{display:flex;gap:8px;flex-wrap:wrap;margin-left:8px}
+.bank-btn{background:#151515;color:var(--fg);border:1px solid #2b2b2b;border-radius:6px;padding:8px 12px;cursor:pointer}
+.bank-btn.active{border-color:var(--accent)} .controls{margin-left:auto;display:flex;gap:8px;align-items:center}
+.manage{background:#151515;border:1px solid #2b2b2b;border-radius:6px;padding:8px 12px;text-decoration:none}
+
+.grid{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:120px;gap:12px;padding:16px;max-width:980px;margin:0 auto}
+.pad{position:relative;border:2px solid var(--pad-border);border-radius:10px;background:var(--pad-bg);overflow:hidden}
+.pad-btn{width:100%;height:100%;border:none;background:transparent;color:var(--fg);font-size:16px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:6px;box-shadow: inset 0 0 0 9999px var(--pad-color, transparent)}
+.pad-btn[disabled]{opacity:.5;cursor:not-allowed}
+.empty{border-style:dashed;opacity:.9}
+.upload-icon{position:absolute;top:6px;right:6px;border:1px solid #2b2b2b;background:#121212;color:#eee;border-radius:6px;padding:2px 6px;cursor:pointer}
+.countdown{position:absolute;bottom:6px;right:8px;font-weight:bold;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.pad-upload-btn{position:absolute;left:8px;right:8px;bottom:8px;padding:8px 10px;border:1px solid #2b2b2b;background:#151515;color:#eee;border-radius:8px;font-size:12px;cursor:pointer;opacity:.95}
+.pad.empty .pad-upload-btn{background:#191919}.pad-upload-btn:hover{background:#1c1c1c}
+
+.cw-footer{padding:8px 16px;border-top:1px solid #222;color:var(--muted);display:flex;justify-content:space-between}
+.mobile-hide{display:block}
+
+.status{max-width:980px;margin:12px auto 0 auto;background:#1a1a1a;border:1px solid #333;border-radius:8px;padding:10px;color:#f6c}
+@media (max-width:820px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:100px}.mobile-hide{display:none}.bank-btn{padding:6px 10px}}
+@media (max-width:380px){.grid{grid-template-columns:repeat(1,1fr);grid-auto-rows:90px}}
+
+/* Modal + palette */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal.hidden{display:none}
+.modal-card{background:#101010;border:1px solid #222;border-radius:10px;max-width:640px;width:100%;padding:12px}
+.modal-header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #222;padding:4px 4px 8px 4px}
+.icon-btn{background:#151515;border:1px solid #2b2b2b;border-radius:6px;color:#eee;padding:6px 10px;cursor:pointer}
+.form-row{margin:10px 2px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.form-row label{width:140px;color:#bbb}
+.modal-actions{border-top:1px solid #222;padding-top:8px;display:flex;justify-content:flex-end}
+.swatch-row{display:flex;gap:8px;flex-wrap:wrap}
+.swatch{width:24px;height:24px;border-radius:6px;border:2px solid #333;cursor:pointer}
+.swatch.selected{outline:2px solid #fff}
+.muted{color:#9a9a9a}
+.edit-btn{position:absolute;top:6px;left:6px;border:1px solid #2b2b2b;background:#121212;color:#eee;border-radius:6px;padding:2px 6px;cursor:pointer}
+
+/* Waveform */
+.wave{background:#0d0d0d;border:1px solid #272727;border-radius:6px}
+
+
+/* v4.8 UI tweaks */
+
+/* Center banks */
+.banks-wrap{display:flex; align-items:center; justify-content:center; gap:10px; width:100%}
+.banks{display:flex; gap:8px; flex-wrap:wrap; justify-content:center}
+
+/* Dropdown for Other Pads */
+.banks-other{position:relative}
+.other-menu{position:absolute; top:110%; right:0; background:#0e0e0e; border:1px solid #2b2b2b; border-radius:8px; min-width:220px; padding:8px; z-index:20; box-shadow: 0 6px 18px rgba(0,0,0,.6)}
+.other-list{display:flex; flex-direction:column; gap:6px; max-height:50vh; overflow:auto}
+.other-item{background:#131313; border:1px solid #2b2b2b; color:#eee; padding:8px 10px; border-radius:8px; text-align:left; cursor:pointer}
+.other-item:hover{background:#171717}
+.bank-btn.other.open{border-color:var(--accent)}
+
+/* 3D feel for buttons and pads */
+.bank-btn, .manage, .pad{transition: transform .06s ease, box-shadow .06s ease}
+.bank-btn, .manage{background:linear-gradient(to bottom,#1b1b1b,#141414); box-shadow: 0 2px 0 #000, 0 8px 20px rgba(0,0,0,.35)}
+.bank-btn:active, .manage:active{transform: translateY(1px); box-shadow: 0 1px 0 #000, 0 4px 12px rgba(0,0,0,.25)}
+.pad{box-shadow: 0 2px 0 #000, 0 14px 28px rgba(0,0,0,.35)}
+.pad:active{transform: translateY(1px); box-shadow: 0 1px 0 #000, 0 8px 18px rgba(0,0,0,.28)}
+
+/* Improve pad visuals a touch */
+.pad-btn{font-weight:600; letter-spacing:.2px}
+
+/* Footer now empty but keep height */
+.cw-footer{padding:6px 16px; border-top:1px solid #222; min-height:10px}
+
+/* Mobile friendliness */
+@media (max-width:820px){
+  .cw-header{flex-wrap:wrap; gap:8px}
+}
+@media (max-width:560px){
+  .banks-wrap{flex-direction:column; gap:6px}
+  .banks{gap:6px}
+  .bank-btn{padding:10px 12px; font-size:14px}
+  .grid{grid-template-columns:repeat(2,1fr); grid-auto-rows:110px}
+  .pad-btn{font-size:15px}
+}
+@media (max-width:380px){
+  .grid{grid-template-columns:repeat(1,1fr); grid-auto-rows:100px}
+}
+
+/* Hide old badge if any remains */
+.badge{display:none}
+
+
+/* v4.9 tweaks */
+
+/* Red-tinted active state */
+.bank-btn.active,
+.other-item.active {
+  background: linear-gradient(to bottom, #2a1414, #1a0f0f);
+  border-color: #a03333;
+  box-shadow: 0 2px 0 #000, 0 10px 22px rgba(160, 40, 40, .25);
+}
+
+/* Adjust responsive breakpoints for the new 5-col desktop */
+@media (max-width:1200px){
+  .grid{grid-template-columns:repeat(4,1fr);}
+}
+@media (max-width:820px){
+  .grid{grid-template-columns:repeat(3,1fr);}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:repeat(2,1fr);}
+}
+
+
+/* v5.0 dynamic sizing */
+:root{ --gap:12px; --pad-h:180px; }
+.grid{ gap: var(--gap); grid-auto-rows: var(--pad-h); max-width: 1600px; margin: 0 auto; padding:16px; }
+.pad-btn{ font-size: clamp(14px, calc(var(--pad-h) * 0.22), 22px); }
+.countdown{ font-size: clamp(11px, calc(var(--pad-h) * 0.16), 16px); }
+
+/* Columns remain 5 on large desktop, then drop */
+@media (max-width:1200px){ .grid{ grid-template-columns:repeat(4,1fr); } }
+@media (max-width:820px){ .grid{ grid-template-columns:repeat(3,1fr); } }
+@media (max-width:560px){ .grid{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:380px){ .grid{ grid-template-columns:repeat(1,1fr); } }
+
+/* Make header/banks wrap gracefully and stay centered */
+.cw-header{ flex-wrap:wrap; gap:10px; }
+.banks-wrap{ width:100%; justify-content:center; }
+
+/* v5.1 tweaks */
+/* Bigger category buttons on large desktop */
+@media (min-width:1200px){
+  .bank-btn{ padding:12px 16px; font-size:15px; border-radius:10px; }
+  .manage{ padding:10px 14px; }
+  .banks{ gap:10px; }
+}
+
+/* Mobile: slightly tighter gaps to complement half-size pads */
+@media (max-width:560px){
+  :root{ --gap:10px; }
+  .bank-btn{ padding:9px 12px; }
+}
+
+/* v5.2: mobile label size reductions */
+@media (max-width:560px){
+  .pad-btn{ font-size: clamp(12px, calc(var(--pad-h) * 0.18), 18px); }
+  .countdown{ font-size: clamp(10px, calc(var(--pad-h) * 0.14), 14px); }
+}
+
+/* v5.3: improved upload icon */
+.upload-icon{position:absolute;top:6px;right:6px;border:1px solid #2b2b2b;background:rgba(18,18,18,.95);color:#e9e9e9;border-radius:9px;padding:6px;cursor:pointer;line-height:0}
+.upload-icon .upl-svg{display:block; width:20px; height:20px}
+.upload-icon:hover{background:#1b1b1b; border-color:#3a3a3a}
+.upload-icon:focus{outline:2px solid #e04848; outline-offset:2px}
+/* Larger hit target on mobile */
+@media (max-width:560px){
+  .upload-icon{padding:8px; border-radius:10px}
+  .upload-icon .upl-svg{width:22px; height:22px}
+}
+
+/* v5.4: smaller upload icon + mobile header alignment */
+.upload-icon{padding:4px; border-radius:8px}
+.upload-icon .upl-svg{width:16px; height:16px}
+@media (max-width:560px){
+  .banks-other{display:flex; align-items:center; gap:6px}
+  .manage{padding:8px 10px}
+  .upload-icon{padding:6px}
+  .upload-icon .upl-svg{width:18px; height:18px}
+}
+
+/* Make canvas responsive in the modal */
+#edWave{ width:100%; height:160px; }
+
+/* v5.5 admin list */
+.cat-row{display:flex; align-items:center; gap:8px; padding:6px 0}
+.cat-row .cat-name{min-width:160px; color:#ddd}
+.cat-row .rn{background:#151515; border:1px solid #2b2b2b; color:#eee; padding:6px 8px; border-radius:6px}
+.cat-row .btn{background:#151515; border:1px solid #2b2b2b; color:#eee; padding:6px 10px; border-radius:6px; cursor:pointer}
+.cat-row .btn:hover{background:#1b1b1b}
+
+/* v5.5 per-pad stop button */
+.stop-btn{position:absolute; bottom:6px; left:6px; border:1px solid #2b2b2b; background:rgba(18,18,18,.95); color:#e9e9e9; border-radius:9px; padding:6px; cursor:pointer; line-height:0}
+.stop-btn:hover{background:#1b1b1b; border-color:#3a3a3a}
+@media (max-width:560px){ .stop-btn{padding:6px} }
+
+/* v5.7: SVG stop icon bottom-left (matches upload icon styling) */
+.stop-icon{position:absolute; bottom:6px; left:6px; border:1px solid #2b2b2b; background:rgba(18,18,18,.95); color:#e9e9e9; border-radius:9px; padding:6px; cursor:pointer; line-height:0; z-index:2}
+.stop-icon .stp-svg{display:block; width:16px; height:16px}
+.stop-icon:hover{background:#1b1b1b; border-color:#3a3a3a}
+.stop-icon:focus{outline:2px solid #e04848; outline-offset:2px}
+@media (max-width:560px){
+  .stop-icon{padding:6px; border-radius:10px}
+  .stop-icon .stp-svg{width:18px; height:18px}
+}
+
+/* v6.0: persistent stop icon (always visible) */
+.stop-icon{display:block; position:absolute; bottom:6px; left:6px; border:1px solid #2b2b2b; background:rgba(18,18,18,.95); color:#e9e9e9; border-radius:9px; padding:6px; cursor:pointer; line-height:0; z-index:3}
+.stop-icon .stp-svg{display:block; width:16px; height:16px}
+.stop-icon:hover{background:#1b1b1b; border-color:#3a3a3a}
+.stop-icon:focus{outline:2px solid #e04848; outline-offset:2px}
+
+/* Edit icon SVG to match upload icon size */
+.edit-icon{position:absolute; top:6px; left:6px; border:1px solid #2b2b2b; background:rgba(18,18,18,.95); color:#e9e9e9; border-radius:9px; padding:6px; cursor:pointer; line-height:0; z-index:2}
+.edit-icon .edt-svg{display:block; width:16px; height:16px}
+.edit-icon:hover{background:#1b1b1b; border-color:#3a3a3a}
+.edit-icon:focus{outline:2px solid #e04848; outline-offset:2px}
+@media (max-width:560px){
+  .stop-icon, .edit-icon{padding:6px; border-radius:10px}
+  .stop-icon .stp-svg, .edit-icon .edt-svg{width:18px; height:18px}
+}
+
+/* Center title */
+.cw-header .left{flex:1; text-align:center}
+.cw-header h1{margin:0 auto}
+
+.cw-header .left{flex:1; text-align:center}
+.cw-header h1{margin:0 auto}
+
+/* Mobile: keep user buttons, Other Pads, and Manage on one line with horizontal scroll */
+@media (max-width:560px){
+  .banks-wrap{display:flex; flex-wrap:nowrap; gap:6px; overflow-x:auto; padding-bottom:4px}
+  .banks{flex:0 0 auto; display:flex; gap:6px}
+  .banks-other{flex:0 0 auto; display:flex; align-items:center; gap:6px}
+  .controls{flex:0 0 auto; display:flex; gap:6px}
+  .cw-header{align-items:flex-start}
+}
+
+/* v6.1: stop icon visibility hardening */
+.pad-btn{position:relative; z-index:1}
+.stop-icon{display:block; position:absolute; bottom:6px; left:6px; border:1px solid #2b2b2b; background:rgba(18,18,18,.98); color:#e9e9e9; border-radius:9px; padding:6px; cursor:pointer; line-height:0; z-index:9999; pointer-events:auto}
+.stop-icon .stp-svg{display:block; width:16px; height:16px}
+.stop-icon:hover{background:#1b1b1b; border-color:#3a3a3a}
+.stop-icon:focus{outline:2px solid #e04848; outline-offset:2px}
+
+/* v6.3: ensure upload icon is always visible and above pad button */
+.pad{position:relative}
+.pad-btn{position:relative; z-index:1}
+.upload-icon{position:absolute; top:6px; right:6px; border:1px solid #2b2b2b; background:rgba(18,18,18,.95); color:#e9e9e9; border-radius:9px; padding:6px; cursor:pointer; line-height:0; z-index:9998}
+.upload-icon .upl-svg{display:block; width:16px; height:16px}
+.upload-icon:hover{background:#1b1b1b; border-color:#3a3a3a}
+.upload-icon:focus{outline:2px solid #e04848; outline-offset:2px}
+@media (max-width:560px){
+  .upload-icon{padding:6px; border-radius:10px}
+  .upload-icon .upl-svg{width:18px; height:18px}
+}
+
+/* v6.4: stop icon visibility hardening */
+.pad{position:relative}
+.pad-btn{position:relative; z-index:1}
+.stop-icon{display:block; position:absolute; bottom:6px; left:6px; border:1px solid #2b2b2b; background:rgba(18,18,18,.98); color:#e9e9e9; border-radius:9px; padding:6px; cursor:pointer; line-height:0; z-index:9999; pointer-events:auto}
+.stop-icon[disabled]{opacity:.5; cursor:not-allowed}
+.stop-icon .stp-svg{display:block; width:16px; height:16px}
+.stop-icon:hover{background:#1b1b1b; border-color:#3a3a3a}
+.stop-icon:focus{outline:2px solid #e04848; outline-offset:2px}
+@media (max-width:560px){
+  .stop-icon{padding:6px; border-radius:10px}
+  .stop-icon .stp-svg{width:18px; height:18px}
+}
+
+/* v6.5: harden icon visibility + header layout */
+.pad{position:relative}
+.pad-btn{position:relative; z-index:1}
+.stop-icon{position:absolute; bottom:6px; left:6px; border:1px solid #2b2b2b; background:rgba(18,18,18,.98); color:#e9e9e9; border-radius:9px; padding:6px; cursor:pointer; line-height:0; z-index:9999}
+.stop-icon[disabled]{opacity:.5; cursor:not-allowed}
+.stop-icon .stp-svg{display:block; width:16px; height:16px}
+.upload-icon{position:absolute; top:6px; right:6px; border:1px solid #2b2b2b; background:rgba(18,18,18,.95); color:#e9e9e9; border-radius:9px; padding:6px; cursor:pointer; line-height:0; z-index:9998}
+.upload-icon .upl-svg{display:block; width:16px; height:16px}
+.edit-icon{position:absolute; top:6px; left:6px; border:1px solid #2b2b2b; background:rgba(18,18,18,.95); color:#e9e9e9; border-radius:9px; padding:6px; cursor:pointer; line-height:0; z-index:9997}
+.edit-icon .edt-svg{display:block; width:16px; height:16px}
+.upload-icon:hover, .stop-icon:hover, .edit-icon:hover{background:#1b1b1b; border-color:#3a3a3a}
+.upload-icon:focus, .stop-icon:focus, .edit-icon:focus{outline:2px solid #e04848; outline-offset:2px}
+
+/* Put Manage on the same row as banks + Other Pads */
+.banks-wrap{display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:center}
+.banks-wrap .manage{background:#151515; border:1px solid #2b2b2b; border-radius:8px; padding:8px 12px; text-decoration:none; color:#eee}
+@media (max-width:560px){
+  .banks-wrap{flex-wrap:nowrap; overflow-x:auto}
+}
+
+/* v6.5-stable-refresh-mute */
+.mute-icon{position:absolute; bottom:6px; left:6px; border:1px solid #2b2b2b; background:rgba(18,18,18,.95); color:#e9e9e9; border-radius:9px; padding:6px; cursor:pointer; line-height:0; z-index:3}
+.mute-icon .mut-svg{display:block; width:16px; height:16px}
+.mute-icon:hover{background:#1b1b1b; border-color:#3a3a3a}
+.mute-icon:focus{outline:2px solid #e04848; outline-offset:2px}
+.mute-icon.active{background:#3a1010; border-color:#5a2a2a; color:#ff6a6a}
+
+/* v6.5-stable-refresh-mute2 */
+.mute-icon{position:absolute; bottom:6px; left:6px; border:1px solid #2b2b2b; background:rgba(18,18,18,.95); color:#e9e9e9; border-radius:9px; padding:6px; cursor:pointer; line-height:0; z-index:3}
+.mute-icon .mut-svg{display:block; width:16px; height:16px}
+.mute-icon:hover{background:#1b1b1b; border-color:#3a3a3a}
+.mute-icon:focus{outline:2px solid #e04848; outline-offset:2px}
+.mute-icon.active{background:#3a1010; border-color:#5a2a2a; color:#ff6a6a}
